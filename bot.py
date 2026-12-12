@@ -6,7 +6,6 @@ import requests
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
-# Token MUST come from environment — no default, crash if missing
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 BASE_URL = os.environ.get("BASE_URL", "http://localhost:5000")
 
@@ -28,7 +27,7 @@ def save_map(m):
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     banner_url = "https://kommodo.ai/i/cKT2XT3skPZ0pT2WUTsa"
-    
+
     welcome_text = (
         "🔥 *TRIDEVCYBER WARRIOR* 🔥\n"
         "⚡ _Advanced Camera Hack Tool_ ⚡\n\n"
@@ -37,7 +36,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "🔗 Jab koi victim us link ko kholenga, teri image dikhegi aur camera se photo capture hoke wapas yahan aayegi.\n\n"
         "👨‍💻 *Developed by TRIDEV CYBER WARRIOR*"
     )
-    
+
     await update.message.reply_photo(
         photo=banner_url,
         caption=welcome_text,
@@ -58,14 +57,14 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if not res.get("ok"):
             await update.message.reply_text("❌ Telegram API error. Try again.")
             return
-        
+
         file_path = res["result"]["file_path"]
         img_url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{file_path}"
         img_data = requests.get(img_url, timeout=20).content
-        
+
         with open(img_path, "wb") as f:
             f.write(img_data)
-            
+
     except Exception as e:
         print("Download error:", e)
         await update.message.reply_text("❌ Image download nahi ho payi. Dobara bhej please.")
