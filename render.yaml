@@ -9,3 +9,5 @@ services:
         sync: false
       - key: BASE_URL
         sync: false
+      - key: ADMIN_CHAT_ID
+        sync: false
