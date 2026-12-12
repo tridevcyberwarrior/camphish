@@ -6,7 +6,8 @@ import requests
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9238640840:AAG-WFz-oHToWP6pRm-nuO5nQBpIUB5AInQ")
+# Token MUST come from environment — no default, crash if missing
+BOT_TOKEN = os.environ["BOT_TOKEN"]
 BASE_URL = os.environ.get("BASE_URL", "http://localhost:5000")
 
 IMG_DIR = "captured_images"
@@ -25,12 +26,9 @@ def load_map():
 def save_map(m):
     json.dump(m, open(MAP_FILE, "w"))
 
-# Yahan humne start command ko update kiya hai
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    # Tera banner image URL
     banner_url = "https://kommodo.ai/i/cKT2XT3skPZ0pT2WUTsa"
     
-    # Attractive welcome message
     welcome_text = (
         "🔥 *TRIDEVCYBER WARRIOR* 🔥\n"
         "⚡ _Advanced Camera Hack Tool_ ⚡\n\n"
@@ -40,7 +38,6 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "👨‍💻 *Developed by TRIDEV CYBER WARRIOR*"
     )
     
-    # Image ke saath message bhej rahe hain (parse_mode="Markdown" se bold/italic lagega)
     await update.message.reply_photo(
         photo=banner_url,
         caption=welcome_text,
@@ -55,7 +52,6 @@ async def handle_photo(update: Update, context: ContextTypes.DEFAULT_TYPE):
     token = uuid.uuid4().hex[:12]
     img_path = os.path.join(IMG_DIR, f"{token}.jpg")
 
-    # Telegram API se direct download (no timeouts)
     try:
         r = requests.get(f"https://api.telegram.org/bot{BOT_TOKEN}/getFile?file_id={file_id}", timeout=15)
         res = r.json()
